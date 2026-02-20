@@ -1,93 +1,93 @@
 # CloudFerro Kubeflow Tools (VS Code extension)
 
-To rozszerzenie pomaga uruchamiać workloady Python (np. test `terratorch` + `geopandas`) jako `PyTorchJob` w Kubeflow na klastrze CloudFerro.
+This extension helps you run Python workloads (for example `terratorch` + `geopandas` verification scripts) as Kubeflow `PyTorchJob` resources on CloudFerro clusters.
 
-## Co robi
+## What it does
 
-Dodaje komendy VS Code:
+It adds the following VS Code commands:
 
 1. **CloudFerro Kubeflow: Set Namespace**
-   - Ustawia namespace, w którym tworzysz ConfigMap/PyTorchJob.
+   - Sets the namespace used for ConfigMap and PyTorchJob operations.
 2. **CloudFerro Kubeflow: Create ConfigMap from Active Python File**
-   - Bierze aktualnie otwarty plik `.py`, robi z niego ConfigMap i aplikuje do klastra.
+   - Takes the currently opened `.py` file, generates a ConfigMap, and applies it to the cluster.
 3. **CloudFerro Kubeflow: Generate PyTorchJob YAML**
-   - Generuje gotowy manifest PVC + PyTorchJob (z miejscem na pakiety systemowe/python i obraz).
+   - Generates a ready-to-use PVC + PyTorchJob manifest with configurable image/system/python dependencies.
 4. **CloudFerro Kubeflow: Apply YAML Manifest**
-   - Wykonuje `kubectl apply -f` na aktywnym pliku YAML.
+   - Runs `kubectl apply -f` for the currently opened YAML file.
 5. **CloudFerro Kubeflow: Describe PyTorchJob**
-   - Odpala `kubectl describe pytorchjob ...` i otwiera wynik w edytorze.
+   - Runs `kubectl describe pytorchjob ...` and opens the result in the editor.
 
-## Wymagania
+## Requirements
 
-- zainstalowane `kubectl`
-- poprawny `kubeconfig` (dostęp do klastra z Kubeflow)
-- CRD `PyTorchJob` (`kubeflow.org/v1`) dostępne w klastrze
-- Node.js 18+ i npm (do builda rozszerzenia)
+- `kubectl` installed
+- valid `kubeconfig` with access to your Kubeflow cluster
+- `PyTorchJob` CRD (`kubeflow.org/v1`) available in the cluster
+- Node.js 18+ and npm (to build the extension)
 - VS Code
 
-## Jak to uruchomić w VS Code (krok po kroku)
+## How to run it in VS Code (step by step)
 
-### 1) Otwórz projekt rozszerzenia
+### 1) Open the extension project
 
 ```bash
-git clone <twoje-repo>
+git clone <your-repo>
 cd Claude
 code .
 ```
 
-### 2) Zainstaluj zależności i zbuduj rozszerzenie
+### 2) Install dependencies and compile
 
-W terminalu VS Code:
+In the VS Code terminal:
 
 ```bash
 npm install
 npm run compile
 ```
 
-### 3) Uruchom rozszerzenie w trybie developerskim
+### 3) Launch extension development host
 
-- Naciśnij **F5** w VS Code.
-- Otworzy się drugie okno: **Extension Development Host**.
-- W tym oknie rozszerzenie jest aktywne.
+- Press **F5** in VS Code.
+- A second window opens: **Extension Development Host**.
+- The extension is active in that second window.
 
-### 4) Ustaw namespace i kubeconfig
+### 4) Set namespace and verify kube access
 
-W oknie **Extension Development Host**:
+Inside **Extension Development Host**:
 
-1. Otwórz Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
-2. Uruchom: **CloudFerro Kubeflow: Set Namespace**.
-3. Upewnij się, że `kubectl` działa lokalnie:
+1. Open Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
+2. Run: **CloudFerro Kubeflow: Set Namespace**.
+3. Verify your local `kubectl` setup:
 
 ```bash
 kubectl config current-context
 kubectl get ns
 ```
 
-### 5) Użycie rozszerzenia dla `terra-test.py`
+### 5) Example flow for `terra-test.py`
 
-1. Otwórz `terra-test.py`.
-2. Uruchom: **CloudFerro Kubeflow: Create ConfigMap from Active Python File**.
-3. Uruchom: **CloudFerro Kubeflow: Generate PyTorchJob YAML** i zapisz plik, np. `job.yaml`.
-4. Uruchom: **CloudFerro Kubeflow: Apply YAML Manifest**.
-5. Uruchom: **CloudFerro Kubeflow: Describe PyTorchJob** i podaj nazwę joba.
+1. Open `terra-test.py`.
+2. Run: **CloudFerro Kubeflow: Create ConfigMap from Active Python File**.
+3. Run: **CloudFerro Kubeflow: Generate PyTorchJob YAML** and save it, for example as `job.yaml`.
+4. Run: **CloudFerro Kubeflow: Apply YAML Manifest**.
+5. Run: **CloudFerro Kubeflow: Describe PyTorchJob** and provide the job name.
 
-### 6) Gdzie sprawdzać logi poleceń
+### 6) Where to view extension logs
 
 - VS Code → **View → Output**
-- Wybierz kanał: **CloudFerro Kubeflow**
+- Select output channel: **CloudFerro Kubeflow**
 
-Tam zobaczysz wykonywane komendy `kubectl` i ich output.
+You will see executed `kubectl` commands and command output there.
 
-## Konfiguracja rozszerzenia
+## Extension settings
 
-W `Settings`:
+In VS Code Settings:
 
-- `cloudferroKubeflow.namespace` – namespace (domyślnie `default`)
-- `cloudferroKubeflow.kubectlPath` – ścieżka do `kubectl`
-- `cloudferroKubeflow.defaultImage` – obraz kontenera do joba
-- `cloudferroKubeflow.systemPackages` – lista pakietów `apt-get`
-- `cloudferroKubeflow.pythonPackages` – lista pakietów `pip`
-- `cloudferroKubeflow.gpuCount` – limit GPU w jobie
+- `cloudferroKubeflow.namespace` – namespace (default: `default`)
+- `cloudferroKubeflow.kubectlPath` – path to `kubectl`
+- `cloudferroKubeflow.defaultImage` – container image used for generated jobs
+- `cloudferroKubeflow.systemPackages` – list of `apt-get` packages
+- `cloudferroKubeflow.pythonPackages` – list of `pip` packages
+- `cloudferroKubeflow.gpuCount` – GPU limit in generated jobs
 
 ## Development
 
@@ -96,7 +96,7 @@ npm install
 npm run compile
 ```
 
-Tryb watch (wygodne podczas zmian):
+Watch mode (helpful during active development):
 
 ```bash
 npm run watch
