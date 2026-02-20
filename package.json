@@ -1,0 +1,103 @@
+{
+  "name": "cloudferro-kubeflow-tools",
+  "displayName": "CloudFerro Kubeflow Tools",
+  "description": "VS Code commands for preparing and running Kubeflow PyTorchJob workloads on CloudFerro clusters.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:cloudferroKubeflow.setNamespace",
+    "onCommand:cloudferroKubeflow.createConfigMapFromActiveFile",
+    "onCommand:cloudferroKubeflow.generatePyTorchJobManifest",
+    "onCommand:cloudferroKubeflow.applyManifest",
+    "onCommand:cloudferroKubeflow.describePyTorchJob"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cloudferroKubeflow.setNamespace",
+        "title": "CloudFerro Kubeflow: Set Namespace"
+      },
+      {
+        "command": "cloudferroKubeflow.createConfigMapFromActiveFile",
+        "title": "CloudFerro Kubeflow: Create ConfigMap from Active Python File"
+      },
+      {
+        "command": "cloudferroKubeflow.generatePyTorchJobManifest",
+        "title": "CloudFerro Kubeflow: Generate PyTorchJob YAML"
+      },
+      {
+        "command": "cloudferroKubeflow.applyManifest",
+        "title": "CloudFerro Kubeflow: Apply YAML Manifest"
+      },
+      {
+        "command": "cloudferroKubeflow.describePyTorchJob",
+        "title": "CloudFerro Kubeflow: Describe PyTorchJob"
+      }
+    ],
+    "configuration": {
+      "title": "CloudFerro Kubeflow Tools",
+      "properties": {
+        "cloudferroKubeflow.namespace": {
+          "type": "string",
+          "default": "default",
+          "description": "Kubeflow namespace used for ConfigMaps and PyTorchJobs."
+        },
+        "cloudferroKubeflow.kubectlPath": {
+          "type": "string",
+          "default": "kubectl",
+          "description": "Path to kubectl binary."
+        },
+        "cloudferroKubeflow.defaultImage": {
+          "type": "string",
+          "default": "dhi.io/pytorch:2.9-cuda13.0-cudnn9-debian13-dev",
+          "description": "Container image used in generated PyTorchJob manifests."
+        },
+        "cloudferroKubeflow.systemPackages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "libgdal-dev",
+            "libjpeg-dev",
+            "libpng-dev"
+          ],
+          "description": "System packages installed through apt-get before script execution."
+        },
+        "cloudferroKubeflow.pythonPackages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "terratorch",
+            "geopandas"
+          ],
+          "description": "Python packages installed with pip before script execution."
+        },
+        "cloudferroKubeflow.gpuCount": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "description": "GPU limit for generated PyTorchJob manifests."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}
